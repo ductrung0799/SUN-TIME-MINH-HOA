@@ -1,73 +1,53 @@
-name: Build SUN TIME Windows Installer
+name: Build SUN TIME 3.2 Windows Installer
 
 on:
   workflow_dispatch:
   push:
     branches: [main]
+    paths:
+      - 'wallpapers/landscape_8k.webp'
 
 permissions:
   contents: read
 
 jobs:
   build:
-    name: Build Windows 10/11 installer
     runs-on: windows-latest
     timeout-minutes: 45
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
           cache: pip
           cache-dependency-path: requirements.txt
-
-      - name: Install Python dependencies
+      - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt pyinstaller
-
-      - name: Validate Python source
-        run: python -m py_compile suntime.py generate_landscape.py
-
-      - name: Generate 8K landscape background
-        run: python generate_landscape.py --output landscape_base.jpg --width 7680 --height 4320
-
-      - name: Verify landscape asset
-        shell: pwsh
+      - name: Validate source and 8K photo
         run: |
-          if (!(Test-Path "landscape_base.jpg")) { throw "Background image was not generated" }
-          Add-Type -AssemblyName System.Drawing
-          $img = [System.Drawing.Image]::FromFile((Resolve-Path "landscape_base.jpg"))
-          try {
-            if ($img.Width -ne 7680 -or $img.Height -ne 4320) { throw "Background is not 7680x4320" }
-            Write-Host "Background verified: $($img.Width)x$($img.Height)"
-          } finally { $img.Dispose() }
-
+          python -m py_compile suntime.py test_suntime.py
+          python -m unittest -v test_suntime
+          python -c "from PIL import Image; im=Image.open('wallpapers/landscape_8k.webp'); assert im.size == (7680,4320), im.size; print('User photo verified:', im.size)"
       - name: Build application
-        shell: pwsh
-        run: |
-          pyinstaller --noconfirm --clean --windowed --name SUN_TIME --add-data "landscape_base.jpg;." suntime.py
-          if (!(Test-Path "dist/SUN_TIME/SUN_TIME.exe")) { throw "SUN_TIME.exe was not generated" }
-
+        run: pyinstaller --noconfirm --clean --windowed --name SUN_TIME --add-data "wallpapers/landscape_8k.webp;wallpapers" suntime.py
       - name: Install Inno Setup
         run: choco install innosetup --yes --no-progress
-
-      - name: Create installer
+      - name: Build Vietnamese installer
         shell: pwsh
         run: |
-          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
-          if (!(Test-Path $iscc)) { $iscc = "${env:ProgramFiles}\Inno Setup 6\ISCC.exe" }
+          $iscc = "${env:ProgramFiles(x86)}\\Inno Setup 6\\ISCC.exe"
+          if (!(Test-Path $iscc)) { $iscc = "${env:ProgramFiles}\\Inno Setup 6\\ISCC.exe" }
           if (!(Test-Path $iscc)) { throw "Inno Setup compiler not found" }
           & $iscc installer.iss
-          if (!(Test-Path "dist_installer/Setup_SUN_TIME.exe")) { throw "Installer was not generated" }
-
-      - name: Upload installer artifact
+          if (!(Test-Path "dist_installer/Setup_SUN_TIME_3_2.exe")) { throw "Installer missing" }
+      - name: Upload installer
         uses: actions/upload-artifact@v4
         with:
-          name: Setup_SUN_TIME
-          path: dist_installer/Setup_SUN_TIME.exe
+          name: Setup_SUN_TIME_3_2
+          path: dist_installer/Setup_SUN_TIME_3_2.exe
           if-no-files-found: error
           retention-days: 14

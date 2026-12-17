@@ -1,5 +1,5 @@
 #define AppName "SUN TIME"
-#define AppVersion "3.0.1"
+#define AppVersion "3.2.0"
 #define AppPublisher "SUN TIME"
 
 [Setup]
@@ -10,7 +10,7 @@ AppPublisher={#AppPublisher}
 DefaultDirName={localappdata}\Programs\SUN TIME
 DefaultGroupName=SUN TIME
 OutputDir=dist_installer
-OutputBaseFilename=Setup_SUN_TIME
+OutputBaseFilename=Setup_SUN_TIME_3_2
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern

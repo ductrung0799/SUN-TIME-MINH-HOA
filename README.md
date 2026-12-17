@@ -1,22 +1,16 @@
-# SUN TIME 3.0 — Minh Hóa
+# SUN TIME 3.2 — Ảnh thiên nhiên 8K
 
-Ứng dụng Windows 10/11 thay đổi hình nền theo vị trí Mặt Trời và thời tiết địa phương, kèm widget dự báo 3 ngày.
+Bản 3.2 làm lại ứng dụng Windows theo ảnh phong cảnh hồ, núi rừng và bầu trời do chủ dự án cung cấp.
 
-## Trạng thái
-Mã nguồn đang trong giai đoạn đưa lên repository và chuẩn bị build trên Windows runner. Chưa phải bản phát hành đã kiểm thử.
-
-## Tính năng dự kiến
-- Tính vị trí Mặt Trời theo tọa độ và thời gian.
-- Hiệu chỉnh hình nền theo ánh sáng, mùa khí hậu tham khảo và thời tiết.
-- Widget thời tiết 3 ngày dùng Open-Meteo (cần Internet, không cần API key).
-- Giao diện tiếng Việt, tùy chỉnh vị trí, chu kỳ, kích thước và độ trong suốt.
-- Bộ cài Windows qua Inno Setup.
-
-## Tọa độ mặc định
-17.59, 105.93 là tọa độ đại diện gần đúng khu vực Minh Hóa, không phải GPS chính xác.
-
-## Lưu ý ảnh
-Ảnh nền 7680×4320 là ảnh được nâng cấp độ phân giải; kích thước 8K không bảo đảm chi tiết quang học gốc 8K.
+- Dùng ảnh gốc ở 7680 × 4320 pixel làm nền ban ngày.
+- Tính vị trí Mặt Trời theo ngày, giờ và tọa độ Minh Hóa.
+- Chỉ điều chỉnh sắc độ rất nhẹ ở vùng trời vào bình minh/hoàng hôn; không vẽ đĩa Mặt Trời giả, mây giả, sao giả hoặc vệt mưa.
+- Hỗ trợ chọn ảnh riêng cho bình minh, ban ngày, hoàng hôn và ban đêm.
+- Widget thời tiết Open-Meteo với dự báo 3 ngày.
+- Giao diện tiếng Việt, tùy chỉnh địa phương, widget, độ trong suốt, kích thước và tự khởi động Windows.
 
 ## Build
-Workflow GitHub Actions sẽ biên dịch bằng Windows runner. Khi workflow hoàn tất thành công, file cài đặt sẽ được cung cấp dưới dạng artifact `Setup_SUN_TIME`.
+
+GitHub Actions sẽ build khi ảnh 8K `wallpapers/landscape_8k.webp` được đưa vào repository, hoặc khi chạy thủ công workflow. Ảnh đầu vào giữ tỷ lệ 16:9 và kích thước 7680 × 4320. Bộ cài dự kiến: `Setup_SUN_TIME_3_2.exe`.
+
+**Trạng thái:** mã nguồn 3.2 đã đưa lên repository; chưa phát hành installer 3.2 cho đến khi asset ảnh 8K được xác nhận nằm trong repository và workflow hoàn tất thành công.
