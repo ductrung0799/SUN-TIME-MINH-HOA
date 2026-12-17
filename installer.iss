@@ -20,7 +20,7 @@ ArchitecturesInstallIn64BitMode=x64
 UninstallDisplayIcon={app}\SUN_TIME.exe
 
 [Languages]
-Name: "vietnamese"; MessagesFile: "compiler:Languages\Vietnamese.isl"
+Name: "vietnamese"; MessagesFile: "installer_languages\Vietnamese.isl"
 
 [Tasks]
 Name: "desktopicon"; Description: "Tạo biểu tượng ngoài màn hình Desktop"; GroupDescription: "Tùy chọn:"
