@@ -12,7 +12,7 @@ jobs:
   build:
     name: Build Windows 10/11 installer
     runs-on: windows-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
@@ -30,7 +30,21 @@ jobs:
           python -m pip install -r requirements.txt pyinstaller
 
       - name: Validate Python source
-        run: python -m py_compile suntime.py
+        run: python -m py_compile suntime.py generate_landscape.py
+
+      - name: Generate 8K landscape background
+        run: python generate_landscape.py --output landscape_base.jpg --width 7680 --height 4320
+
+      - name: Verify landscape asset
+        shell: pwsh
+        run: |
+          if (!(Test-Path "landscape_base.jpg")) { throw "Background image was not generated" }
+          Add-Type -AssemblyName System.Drawing
+          $img = [System.Drawing.Image]::FromFile((Resolve-Path "landscape_base.jpg"))
+          try {
+            if ($img.Width -ne 7680 -or $img.Height -ne 4320) { throw "Background is not 7680x4320" }
+            Write-Host "Background verified: $($img.Width)x$($img.Height)"
+          } finally { $img.Dispose() }
 
       - name: Build application
         shell: pwsh
