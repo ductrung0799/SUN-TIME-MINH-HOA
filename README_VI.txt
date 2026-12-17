@@ -3,7 +3,7 @@ SUN TIME 3.0.1 – HÌNH NỀN THÔNG MINH CHO WINDOWS 10/11
 TÍNH NĂNG
 - Tự điều chỉnh sắc độ hình nền theo độ cao và phương vị Mặt Trời, tính từ ngày/giờ và tọa độ địa phương.
 - Hiệu ứng màu theo phân mùa tham khảo tại Minh Hóa: mùa khô (tháng 2–4), mùa nắng nóng (tháng 5–8), mùa mưa (tháng 9–1).
-- Điều chỉnh hình ảnh theo mây, mưa và mã thời tiết hiện tại từ Open-Meteo.
+- Điều chỉnh sắc độ hình ảnh theo mây, mưa và mã thời tiết hiện tại từ Open-Meteo.
 - Widget nổi dự báo 3 ngày, có thể kéo, đổi kích thước và độ trong suốt.
 - Giao diện tiếng Việt; tùy chỉnh địa điểm, tọa độ, chu kỳ cập nhật và tự khởi động cùng Windows.
 
@@ -11,7 +11,8 @@ DỮ LIỆU VÀ GIỚI HẠN
 - Dự báo thời tiết lấy từ Open-Meteo, cần kết nối Internet, không yêu cầu API key.
 - Tọa độ mặc định 17.59, 105.93 là tọa độ đại diện gần đúng khu vực Minh Hóa, không phải GPS chính xác.
 - Hiệu ứng mây/mưa và sắc độ là xử lý mô phỏng trên ảnh nền, không phải ảnh vệ tinh hay mô hình khí tượng 3D.
-- Ảnh nền tích hợp trong bản build CI là bản tối ưu 1920×1080 để giảm kích thước cài đặt. Bộ nguồn gốc phát triển có ảnh 7680×4320 đã upscale; có thể thay ảnh nền độ phân giải cao hơn trước khi build.
+- Quy trình build tự tạo hình nền phong cảnh minh họa kỹ thuật số ở kích thước 7680×4320. Đây là ảnh minh họa được dựng bằng thuật toán, không phải ảnh chụp phong cảnh có độ chi tiết quang học 8K.
+- Muốn dùng ảnh phong cảnh chụp thật, có thể thay tệp landscape_base.jpg trước khi build bằng ảnh có quyền sử dụng phù hợp và cùng tên tệp.
 
 CÀI ĐẶT VÀ SỬ DỤNG
 1. Chạy Setup_SUN_TIME.exe.
