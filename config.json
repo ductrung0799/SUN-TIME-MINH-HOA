@@ -1,0 +1,57 @@
+{
+  "location_name": "Minh Hóa, Quảng Trị, Việt Nam",
+  "latitude": 17.59,
+  "longitude": 105.93,
+  "timezone": "Asia/Ho_Chi_Minh",
+  "refresh_seconds": 300,
+  "weather_refresh_seconds": 1800,
+  "show_weather_widget": true,
+  "widget_x": -20,
+  "widget_y": 25,
+  "widget_alpha": 0.93,
+  "widget_width": 390,
+  "widget_height": 210,
+  "widget_font_size": 10,
+  "start_with_windows": false,
+  "wallpaper_enabled": true,
+  "season_effects": true,
+  "weather_effects": true,
+  "season_months": {
+    "Mùa khô": [
+      2,
+      3,
+      4
+    ],
+    "Mùa nắng nóng": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "Mùa mưa": [
+      9,
+      10,
+      11,
+      12,
+      1
+    ]
+  },
+  "season_grading": {
+    "Mùa khô": {
+      "brightness": 1,
+      "saturation": 1.04
+    },
+    "Mùa nắng nóng": {
+      "brightness": 1.02,
+      "saturation": 1.06
+    },
+    "Mùa mưa": {
+      "brightness": 0.94,
+      "saturation": 0.92
+    },
+    "Mùa chuyển tiếp": {
+      "brightness": 1,
+      "saturation": 1
+    }
+  }
+}
